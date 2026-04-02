@@ -1,0 +1,19 @@
+<h1>学生管理系统</h1>
+
+<a href=" ">退出</a >
+
+<h3>添加学生</h3>
+<form method="POST" action="/add">
+    <input name="name" placeholder="学生姓名">
+    <button type="submit">添加</button>
+</form>
+
+<h3>学生列表</h3>
+<ul>
+    {% for s in students %}
+        <li>
+            {{ s.name }}
+            <a href="/delete/{{ s.id }}">删除</a >
+        </li>
+    {% endfor %}
+</ul>
